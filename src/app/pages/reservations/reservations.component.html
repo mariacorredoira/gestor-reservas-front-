@@ -1,0 +1,16 @@
+<section style="background-color: #eee;">
+  <div class="container py-5">
+    <div class="row justify-content-center mb-3">
+      <div class="col-md-12 col-xl-10">
+        @if (reservations.length > 0) {
+          @for (reservation of reservations; track reservation.activity.id) {
+            <app-reservation-card [reservation]="reservation" (reservationDeleted)="manageReservations()"
+                                  [idUser]="idUser"/>
+          }
+        } @else {
+          <p>No hay reservas</p>
+        }
+      </div>
+    </div>
+  </div>
+</section>

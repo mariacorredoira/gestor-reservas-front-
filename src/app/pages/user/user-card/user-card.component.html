@@ -1,0 +1,29 @@
+<div class="card shadow-0 border
+">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-1 text-center d-flex justify-content-center align-items-center">
+        <p class="text-muted mb-0">{{ user?.name }}</p>
+      </div>
+      <div class="col-md-1 text-center d-flex justify-content-center align-items-center">
+        <p class="text-muted mb-0">{{ user?.firstSurname}}</p>
+      </div>
+      <div class="col-md-2 text-center d-flex justify-content-center align-items-center">
+        <p class="text-muted mb-0">{{ user?.secondSurname }}</p>
+      </div>
+      <div class="col-md-2 text-center d-flex justify-content-center align-items-center">
+        <p class="text-muted mb-0">{{ user?.email }}</p>
+      </div>
+      <div class="col-md-2 text-center d-flex justify-content-center align-items-center">
+        <p class="text-muted mb-0">{{ user?.role }}</p>
+      </div>
+      <div class="col-md-2 text-center d-flex justify-content-center align-items-center">
+        <button (click)="onDeletedUser()" class="btn btn-danger btn-sm" type="button">Eliminar Usuario</button>
+      </div>
+      <div class="col-md-2 text-center d-flex justify-content-center align-items-center">
+        <button [routerLink]="['/reservations', user?.id]"  class="btn btn-success btn-sm" type="button">Ver Reservas</button>
+      </div>
+    </div>
+
+  </div>
+</div>

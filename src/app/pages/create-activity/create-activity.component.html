@@ -1,0 +1,123 @@
+<div class="dialog-container p-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Crear actividad</h3>
+    <button type="button" class="btn-close" (click)="closeModal(false)"></button>
+  </div>
+
+  <form [formGroup]="createForm" autocomplete="off">
+
+    <!-- Nombre -->
+    <div class="mb-3">
+      <label class="form-label">Nombre</label>
+      <input
+        type="text"
+        class="form-control"
+        formControlName="name"
+        placeholder="Introduce el nombre de la actividad">
+
+      @if (createForm.get('name')?.invalid && createForm.get('name')?.touched) {
+        <div class="text-danger">
+          El nombre es obligatorio
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Descripción de la actividad</label>
+      <input
+        type="text"
+        class="form-control"
+        formControlName="description"
+        placeholder="Introduce una descripción">
+
+      @if (createForm.get('description')?.invalid && createForm.get('description')?.touched) {
+        <div class="text-danger">
+          La descripción es obligatoria
+        </div>
+
+      }
+
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Fecha de la actividad</label>
+      <input
+        type="datetime-local"
+        class="form-control"
+        formControlName="date"
+        placeholder="Introduce una fecha">
+
+      @if (createForm.get('date')?.invalid && createForm.get('date')?.touched) {
+        <div class="text-danger">
+          La fecha de la actividad es obligatoria
+        </div>
+      }
+    </div>
+
+
+    <div class="mb-3">
+      <label class="form-label">Capacidad</label>
+      <input
+        type="number"
+        class="form-control"
+        autocomplete="off"
+        formControlName="capacity">
+
+      @if (createForm.get('capacity')?.invalid && createForm.get('capacity')?.touched) {
+        <div class="text-danger">
+          La capacidad de la actividad es obligatoria
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Precio</label>
+
+      <input
+        type="number"
+        class="form-control"
+        autocomplete="off"
+        formControlName="price">
+
+      @if (createForm.get('price')?.invalid && createForm.get('price')?.touched) {
+        <div class="text-danger">
+         El precio de la actividad es obligatorio
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Imagen</label>
+      <input
+        type="file"
+        class="form-control"
+        autocomplete="off"
+        (change)="onFileChange($event)">
+
+    </div>
+
+    @if(imageBase64 && imageBase64 != ''){
+      <div class="mb-3 image-container">
+        <div class="bg-image hover-zoom ripple rounded ripple-surface">
+          <img src="{{imageBase64}}" />
+          <a href="#!">
+            <div class="hover-overlay">
+              <div class="mask" style="background-color: rgba(253, 253, 253, 0.15);"></div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    }
+
+    <div>
+      @if(activity){
+        <button  class="btn btn-success w-100" (click)="updateActivity()" type="submit">Actualizar actividad</button>
+      }
+      @else{
+        <button  class="btn btn-success w-100" (click)="saveActivity()" type="submit">Guardar actividad</button>
+      }
+    </div>
+  </form>
+
+</div>

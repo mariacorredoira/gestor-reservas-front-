@@ -1,0 +1,21 @@
+<nav aria-label="Page navigation example">
+  <ul class="pagination">
+    <li class="page-item">
+      <a class="page-link" (click)="onPage(1)" aria-label="Previous">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+    </li>
+<!--Aquí va un for-->
+      @for(page of pages; track page){
+        <li class="page-item">
+          <a class="page-link" (click)="onPage(page)" [class.active]="page === currentPage">{{page}}</a>
+        </li>
+      }
+
+    <li class="page-item">
+      <a class="page-link" (click)="onPage(totalPages)" aria-label="Next">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+    </li>
+  </ul>
+</nav>

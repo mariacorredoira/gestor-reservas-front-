@@ -1,0 +1,17 @@
+<section>
+  <div class="container py-5">
+    <div class="row justify-content-center mb-3">
+      <div class="col-md-12 col-xl-10 ">
+        @if (getUserInfoRole() == 'admin') {
+        <div class="mb-3">
+          <button class="btn btn-success btn-sm" type="button" (click)="openModal()">Añadir actividad</button>
+        </div>
+        }
+        @for (activity of activities; track activity.id) {
+          <app-activity-card [activity]="activity" (activityDeleted)="getActivities()" (activityUpdated)="getActivities()"/>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+

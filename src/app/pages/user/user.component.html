@@ -1,0 +1,29 @@
+<section>
+  <div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-lg-10 col-xl-9">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header px-4 py-5">
+              <form [formGroup]="searchForm" autocomplete="off">
+                <input type="text" formControlName="nombre" class="me-3" placeholder="Nombre">
+                <input type="text" formControlName="primerApellido" class="me-3" placeholder="Primer apellido">
+                <input type="text" formControlName="segundoApellido" class="me-3" placeholder="Segundo apellido">
+                <button type="submit" class="btn btn-primary" (click)="filterUsers()">Buscar</button>
+              </form>
+          </div>
+          <div class="card-body p-4">
+            @for (user of users; track user.id) {
+              <app-user-card [user]="user" (userDeleted)="getUsers(1)"/>
+            }
+          </div>
+        </div>
+        @if(users){
+          <app-pagination [totalElements]="totalElements" [size]=sizePagination (changePage)="getUsers($event)"></app-pagination>
+        }
+      </div>
+    </div>
+
+
+
+  </div>
+</section>
